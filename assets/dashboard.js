@@ -109,6 +109,7 @@ function showReservations(reservations) {
     period.textContent = periods[booking.period];
     row.insertCell().append(period);
     row.insertCell().textContent = booking.reference;
+    if (canManage) row.insertCell().textContent = booking.guest_name || "—";
     row.insertCell().textContent = `${booking.people} 位`;
     const tables = summarizeTables(booking.tables);
     for (const size of Object.keys(tableSizes)) {
@@ -165,6 +166,7 @@ async function loadDay() {
     if (currentRequest !== controller) return;
     canManage = Boolean(managementKey && result.can_manage);
     get("management-panel").hidden = !canManage;
+    get("name-column").hidden = !canManage;
     get("manage-column").hidden = !canManage;
     showCounts(result.reservations);
     showReservations(result.reservations);
@@ -245,6 +247,7 @@ manualForm.addEventListener("submit", async (event) => {
   const details = {
     day: get("manual-day").value, time: get("manual-time").value,
     people: get("manual-people").valueAsNumber, contact: get("manual-contact").value.trim(),
+    guest_name: get("manual-name").value.trim(),
   };
   const signature = JSON.stringify(details);
   if (!manualAttempt || manualAttempt.signature !== signature) {

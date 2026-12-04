@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="dashboard-api" content="https://anaheim-ericsson-dice-circular.trycloudflare.com/dashboard/reservations">
+  <meta name="dashboard-api" content="https://horn-diamonds-someone-cocktail.trycloudflare.com/dashboard/reservations">
   <title>餐廳營運後台</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/dashboard.js"></script>
+  <link rel="stylesheet" href="assets/style.css?v=591b2960fb7d">
+  <script defer src="assets/dashboard.js?v=7009e36b0075"></script>
 </head>
 <body>
   <header class="topbar">
@@ -76,6 +76,7 @@
         <label for="manual-day">日期<input id="manual-day" type="date" required></label>
         <label for="manual-time">入座時間<input id="manual-time" type="time" required></label>
         <label for="manual-people">人數<input id="manual-people" type="number" min="1" max="36" step="1" required></label>
+        <label for="manual-name">訂位姓名（選填）<input id="manual-name" type="text" maxlength="40"></label>
         <label for="manual-contact">聯絡方式（選填）<input id="manual-contact" type="text" maxlength="254"></label>
         <button type="submit" class="primary-action">補登訂位</button>
       </form>
@@ -90,7 +91,7 @@
       </div>
       <div class="table-scroll" id="table-container" hidden>
         <table>
-          <thead><tr><th scope="col">時間</th><th scope="col">餐期</th><th scope="col">訂位編號</th><th scope="col">總人數</th><th scope="col">雙人桌</th><th scope="col">四人桌</th><th id="manage-column" scope="col" hidden>訂位操作</th></tr></thead>
+          <thead><tr><th scope="col">時間</th><th scope="col">餐期</th><th scope="col">訂位編號</th><th id="name-column" scope="col" hidden>訂位姓名</th><th scope="col">總人數</th><th scope="col">雙人桌</th><th scope="col">四人桌</th><th id="manage-column" scope="col" hidden>訂位操作</th></tr></thead>
           <tbody id="reservation-rows"></tbody>
         </table>
       </div>
